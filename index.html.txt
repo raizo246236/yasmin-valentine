@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Question for Yasmin</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400;1,600;1,900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <svg class="noise">
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter>
+        <rect width="100%" height="100%" filter="url(#grain)"></rect>
+    </svg>
+
+    <!-- CINEMATIC PASSWORD GATE -->
+    <section id="password-gate" class="password-gate">
+        <div class="gate-content">
+            <div class="gate-title">Identity Verification</div>
+            <div class="gate-input-wrapper">
+                <input type="text" id="password-input" class="gate-input" placeholder="Enter your name..." autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+    </section>
+
+    <div class="ambient-bg" id="ambient-bg"></div>
+
+    <main>
+        <!-- STATE 1: THE QUESTION -->
+        <section id="view-question" class="view-state glass-panel active">
+            <p id="greeting">Hey there,</p>
+            <h1>Will you be my <br><em>Valentine?</em></h1>
+            <div class="button-container">
+                <button id="btn-yes" class="btn-yes">Yes</button>
+                <button id="btn-no" class="btn-no">No</button>
+            </div>
+        </section>
+
+        <!-- STATE 2: THE DASHBOARD -->
+        <section id="view-dashboard" class="view-state">
+            <h2>أخيراً 💅</h2>
+            <p>Welcome to your Premium GF Dashboard.<br>Select a module below.</p>
+            <div class="dashboard-grid">
+                <div class="dash-card" onclick="openView('view-memories')">
+                    <div class="dash-icon">📸</div>
+                    <div class="dash-label">Memories</div>
+                </div>
+                <div class="dash-card" onclick="openView('view-letter')">
+                    <div class="dash-icon">💌</div>
+                    <div class="dash-label">The Letter</div>
+                </div>
+                <div class="dash-card" onclick="openView('view-gift')">
+                    <div class="dash-icon">✨</div>
+                    <div class="dash-label">Virtual Gift</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATE 3: MEMORIES -->
+        <section id="view-memories" class="view-state glass-panel">
+            <h2>Our Era</h2>
+            <p>Some things belong in a museum. 🤌</p>
+            <div class="photo-stack">
+                <div class="photo-card">
+                    <img src="https://i.pinimg.com/736x/a2/6d/b6/a26db6251bfa5e6d59e745de78cb7674.jpg" alt="Penguins" class="photo-img">
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.pinimg.com/736x/04/b0/8d/04b08da9b1fb47722b0d353ecac2d698.jpg" alt="Glowing" class="photo-img">
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.pinimg.com/1200x/bb/f9/ee/bbf9eef4a746acd9bfdef86914e60d58.jpg" alt="Abstract" class="photo-img">
+                </div>
+            </div>
+            <button class="btn-back" onclick="openView('view-dashboard')">← Back to Dashboard</button>
+        </section>
+
+        <!-- STATE 4: THE LETTER -->
+        <section id="view-letter" class="view-state glass-panel">
+            <h2>Words from the Vault</h2>
+            <div class="letter-content">
+                ياسمين،<br>
+                النهارده Valentine.<br>
+                مش مناسبة بالنسبة لي، قد ما هو توقيت خلّاني أفكّر شوية.<br>
+                وجودك في حياتي واضح.<br>
+                مش في الكلام، في الإحساس.<br>
+                وفي الهدوء اللي بييجي لما بنتكلم.<br>
+                أنا مش بحب المبالغة، ولا الوعود السهلة.<br>
+                بس بحب الحاجات اللي تمشي على مهَل وتكمّل.<br>
+                وعجبني إن اللي بينا ماشي كده.<br>
+                مش مستعجل أسمّي حاجة،<br>
+                بس مرتاح لفكرة إننا نكون مع بعض،<br>
+                ونسيب الأيام تثبت لوحدها.<br><br>
+                Happy Valentine يا ياسمين<br>
+                واحنا مع بعض ديما يا روحي 😍❤️
+            </div>
+            <button class="btn-back" onclick="openView('view-dashboard')">← Back to Dashboard</button>
+        </section>
+
+        <!-- STATE 5: VIRTUAL GIFT -->
+        <section id="view-gift" class="view-state glass-panel">
+            <h2>Touch Grass? No.</h2>
+            <p>Touch this highly exclusive digital bouquet instead. 💐</p>
+            <div class="flower-wrapper">🌹✨🌷</div>
+            <button class="btn-back" onclick="openView('view-dashboard')">← Back to Dashboard</button>
+        </section>
+    </main>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>

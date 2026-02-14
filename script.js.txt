@@ -1,0 +1,134 @@
+// --- CONFIGURATION ---
+const TARGET_NAME = "Yasmin"; 
+const SECRET_PASS = "Yasmin"; 
+document.getElementById('greeting').innerText = `Hey ${TARGET_NAME},`;
+
+// --- PASSWORD GATE ---
+const gate = document.getElementById('password-gate');
+const pwInput = document.getElementById('password-input');
+
+pwInput.addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    if(pwInput.classList.contains('error')) pwInput.classList.remove('error');
+
+    if(val.toLowerCase() === SECRET_PASS.toLowerCase()) {
+        pwInput.blur(); 
+        pwInput.classList.add('success');
+        setTimeout(() => {
+            gate.classList.add('unlocked');
+            createEmbers(20); 
+        }, 800);
+    }
+});
+
+pwInput.addEventListener('keyup', (e) => {
+    if(e.key === 'Enter') {
+        const val = e.target.value.trim();
+        if(val.toLowerCase() !== SECRET_PASS.toLowerCase()) {
+            pwInput.classList.add('error');
+            setTimeout(() => pwInput.classList.remove('error'), 500);
+        }
+    }
+});
+
+// --- DOM ELEMENTS ---
+const btnNo = document.getElementById('btn-no');
+const btnYes = document.getElementById('btn-yes');
+const ambientBg = document.getElementById('ambient-bg');
+
+let evasionCount = 0;
+let isExhausted = false;
+
+// --- NO BUTTON EVASION ---
+const noPhrases = [
+    "Are you sure?", "Nice try.", "Yasmin...", "Bffr.", 
+    "Bombastic side eye 👀", "Girl be so fr right now", 
+    "I'm literally sweating", "Stop chasing me", 
+    "Okay I'm tired", "Just click Yes 💀"
+];
+
+const evadeCursor = () => {
+    if (isExhausted) return; 
+
+    evasionCount++;
+    const textIndex = Math.min(evasionCount - 1, noPhrases.length - 1);
+    btnNo.innerText = noPhrases[textIndex];
+
+    if (evasionCount === 5) {
+        document.body.classList.add('shake-intense');
+        const flash = document.createElement('div');
+        flash.className = 'bffr-flash';
+        flash.innerText = `BE SO FR YASMIN 💀`;
+        document.body.appendChild(flash);
+        setTimeout(() => { document.body.classList.remove('shake-intense'); setTimeout(() => flash.remove(), 1500); }, 500);
+    }
+
+    if (evasionCount >= 10) {
+        isExhausted = true;
+        btnNo.style.transform = `translate(0px, 150px) rotate(0deg)`; 
+        btnNo.style.opacity = "0.5";
+        btnNo.style.cursor = "not-allowed";
+        return;
+    }
+
+    const maxX = window.innerWidth * 0.35; 
+    const maxY = window.innerHeight * 0.35;
+    let newX = (Math.random() - 0.5) * maxX * 2;
+    let newY = (Math.random() - 0.5) * maxY * 2;
+    let rotation = (Math.random() - 0.5) * 45; 
+    btnNo.style.transform = `translate(${newX}px, ${newY}px) rotate(${rotation}deg)`;
+};
+
+btnNo.addEventListener('mouseenter', evadeCursor);
+btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); evadeCursor(); });
+
+// --- VIEW ROUTING ---
+function openView(viewId) {
+    document.querySelectorAll('.view-state').forEach(view => view.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+    if(viewId === 'view-dashboard') createEmbers(10, true);
+}
+
+// --- YES BUTTON ---
+btnYes.addEventListener('click', () => {
+    ambientBg.style.background = 'radial-gradient(circle at 50% 50%, #291a0c 0%, transparent 50%), radial-gradient(circle at 80% 20%, var(--bg-void) 0%, var(--bg-void) 50%)';
+    createEmbers(60, true); 
+    openView('view-dashboard');
+});
+
+// --- PARTICLES ENGINE ---
+const emojis = ['✨', '🎀', '💅', '💀', '💖'];
+
+const createEmbers = (amount, isChaos = false) => {
+    for (let i = 0; i < amount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const left = Math.random() * 100;
+        const duration = Math.random() * 3 + 2; 
+        const delay = Math.random() * 1.5; 
+        
+        if (isChaos && Math.random() > 0.6) {
+            particle.classList.add('emoji-chaos');
+            particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            particle.style.setProperty('--size', `${Math.random() * 2 + 1.5}rem`);
+            const rotationDir = Math.random() > 0.5 ? 1 : -1;
+            particle.style.setProperty('--rotation', `${(Math.random() * 720 + 360) * rotationDir}deg`);
+        } else {
+            particle.classList.add('ember');
+            const size = Math.random() * 4 + 1; 
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+        }
+        
+        particle.style.left = `${left}vw`;
+        particle.style.setProperty('--duration', `${duration}s`);
+        particle.style.animationDelay = `${delay}s`;
+
+        document.body.appendChild(particle);
+        setTimeout(() => { particle.remove(); }, (duration + delay) * 1000);
+    }
+};
+
+createEmbers(15);
+setInterval(() => { if(document.getElementById('view-question').classList.contains('active')) createEmbers(5); }, 2000);
